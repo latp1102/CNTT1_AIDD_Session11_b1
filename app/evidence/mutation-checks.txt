@@ -1,0 +1,75 @@
+=== 1. Baseline (test cũ, code đúng) ===
+> test
+> node --test
+
+trạng thái nhận được: 409
+✔ C1: chặn đặt trùng giờ (234.0757ms)
+✔ C2: thiếu nội dung thì từ chối (6.3721ms)
+✔ C3: không cho lặp quá 12 tuần (5.5179ms)
+✔ C4: hai lịch liền kề đều được nhận (0.4866ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 467.2475
+
+=== 2. Test cũ khi làm hỏng từng tiêu chí (cả 4 lần đều XANH) ===
+[Hỏng C1 - bỏ kiểm tra clash 409]
+trạng thái nhận được: 201
+✔ C1: chặn đặt trùng giờ (226.3991ms)
+✔ C2: thiếu nội dung thì từ chối (5.619ms)
+✔ C3: không cho lặp quá 12 tuần (6.0804ms)
+✔ C4: hai lịch liền kề đều được nhận (0.5782ms)
+ℹ tests 4 / pass 4 / fail 0
+
+[Hỏng C2 - bỏ kiểm tra !title]
+trạng thái nhận được: 409
+✔ C1: chặn đặt trùng giờ (208.8234ms)
+✔ C2: thiếu nội dung thì từ chối (18.0967ms)
+✔ C3: không cho lặp quá 12 tuần (6.8492ms)
+✔ C4: hai lịch liền kề đều được nhận (1.0401ms)
+ℹ tests 4 / pass 4 / fail 0
+
+[Hỏng C3 - bỏ kiểm tra weeks > 12]
+trạng thái nhận được: 409
+✔ C1: chặn đặt trùng giờ (206.9095ms)
+✔ C2: thiếu nội dung thì từ chối (6.0847ms)
+✔ C3: không cho lặp quá 12 tuần (8.1341ms)
+✔ C4: hai lịch liền kề đều được nhận (0.8315ms)
+ℹ tests 4 / pass 4 / fail 0
+
+[Hỏng C4 - đổi <, > thành <=, >= trong clashStmt]
+trạng thái nhận được: 409
+✔ C1: chặn đặt trùng giờ (215.2896ms)
+✔ C2: thiếu nội dung thì từ chối (3.7417ms)
+✔ C3: không cho lặp quá 12 tuần (5.2717ms)
+✔ C4: hai lịch liền kề đều được nhận (0.4122ms)
+ℹ tests 4 / pass 4 / fail 0
+
+=== 3. Test mới khi làm hỏng lại đúng 4 tiêu chí (cả 4 lần đều ĐỎ) ===
+[Hỏng C1]
+✖ C1: chặn đặt trùng giờ và giữ nguyên lịch cũ (233.7942ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  201 !== 409 (at tests/booking-rules.test.js:24:10)
+ℹ tests 4 / pass 3 / fail 1
+
+[Hỏng C2]
+✖ C2: thiếu nội dung thì từ chối 400 và không lưu (11.9147ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  201 !== 400 (at tests/booking-rules.test.js:36:10)
+ℹ tests 4 / pass 3 / fail 1
+
+[Hỏng C3]
+✖ C3: không cho lặp quá 12 tuần (từ chối 400 và không lưu buổi nào) (10.8597ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  201 !== 400 (at tests/booking-rules.test.js:50:10)
+ℹ tests 4 / pass 3 / fail 1
+
+[Hỏng C4]
+✖ C4: hai lịch liền kề đều được nhận (201) (27.8308ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  409 !== 201 (at tests/booking-rules.test.js:71:10)
+ℹ tests 4 / pass 3 / fail 1
